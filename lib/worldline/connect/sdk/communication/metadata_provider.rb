@@ -14,9 +14,9 @@ module Worldline
         class MetadataProvider
           private
 
-          SDK_VERSION = '5.4.0'.freeze
+          SDK_VERSION = '6.0.0'.freeze
           SERVER_META_INFO_HEADER = 'X-GCS-ServerMetaInfo'.freeze
-          PROHIBITED_HEADERS = [SERVER_META_INFO_HEADER, 'X-GCS-Idempotence-Key','Date', 'Content-Type', 'Authorization'].sort!.freeze
+          PROHIBITED_HEADERS = [SERVER_META_INFO_HEADER, 'X-GCS-Idempotence-Key', 'Date', 'Content-Type', 'Authorization'].sort!.freeze
           CHARSET = 'utf-8'.freeze
 
           public
@@ -71,7 +71,7 @@ module Worldline
           #                                   The following headers are not allowed due to conflicts with already added headers:
           #                                   'X-GCS-Idempotence-Key', 'Date', 'Content-Type', 'Authorization' and 'X-GCS-ServerMetaInfo'
           def initialize(integrator, shopping_cart_extension: nil, additional_request_headers: [].freeze)
-            raise ArgumentError.new('integrator is required') if integrator.nil? or integrator.strip.empty?
+            raise ArgumentError.new('integrator is required') if integrator.nil? || integrator.strip.empty?
             MetadataProvider.validate_additional_request_headers(additional_request_headers)
             server_meta_info = ServerMetaInfo.new
             server_meta_info.platform_identifier = get_platform_identifier
@@ -94,7 +94,7 @@ module Worldline
 
           # Checks that none of the {Worldline::Connect::SDK::Communication::RequestHeaders} in _additional_request_headers_ is equal to any of the forbidden headers.
           # The forbidden headers are:
-          #'X-GCS-Idempotence-Key', 'Date', 'Content-Type', 'Authorization' and 'X-GCS-ServerMetaInfo'
+          # 'X-GCS-Idempotence-Key', 'Date', 'Content-Type', 'Authorization' and 'X-GCS-ServerMetaInfo'
           # If a header is found that is equal to one of the forbidden headers an ArgumentError is raised.
           def self.validate_additional_request_headers(additional_request_headers)
             unless additional_request_headers.nil?
@@ -106,7 +106,7 @@ module Worldline
 
           # Checks that the {Worldline::Connect::SDK::Communication::RequestHeaders} _additional_request_header_ is equal to any of the forbidden headers.
           # The forbidden headers are:
-          #'X-GCS-Idempotence-Key', 'Date', 'Content-Type', 'Authorization' and 'X-GCS-ServerMetaInfo'
+          # 'X-GCS-Idempotence-Key', 'Date', 'Content-Type', 'Authorization' and 'X-GCS-ServerMetaInfo'
           # If the header is equal to one of the forbidden headers an ArgumentError is raised.
           def self.validate_additional_request_header(additional_request_header)
             if prohibited_headers.include? additional_request_header.name

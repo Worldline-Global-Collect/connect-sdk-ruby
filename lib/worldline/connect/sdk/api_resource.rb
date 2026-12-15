@@ -18,7 +18,7 @@ module Worldline
         #                         This hash will be used to instantiate a concrete URL used to access specific resources.
         # @param client_meta_info [String] JSON string containing the metadata for the client.
         def initialize(parent: nil, communicator: nil, path_context: nil, client_meta_info: nil)
-          raise ArgumentError.new('parent and/or communicator is required') if parent.nil? and communicator.nil?
+          raise ArgumentError.new('parent and/or communicator is required') if parent.nil? && communicator.nil?
           @parent = parent
           @communicator = communicator.nil? ? parent.communicator : communicator
           @path_context = path_context

@@ -90,75 +90,75 @@ describe HeaderObfuscator do
         test_obfuscate_header_with_match("Authorization",
                                          "Basic QWxhZGRpbjpPcGVuU2VzYW1l",
                                          "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("authorization",
                                          "Basic QWxhZGRpbjpPcGVuU2VzYW1l",
                                          "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("AUTHORIZATION",
                                          "Basic QWxhZGRpbjpPcGVuU2VzYW1l",
                                          "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("X-GCS-Authentication-Token",
                                          "foobar", "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("x-gcs-authentication-token",
                                          "foobar", "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("X-GCS-AUTHENTICATION-TOKEN",
                                          "foobar", "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("X-GCS-CallerPassword", "foobar",
                                          "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("x-gcs-callerpassword", "foobar",
                                          "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("X-GCS-CALLERPASSWORD", "foobar",
                                          "********",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("Content-Type", "application/json",
                                          "****************",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("content-type", "application/json",
                                          "****************",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
 
       expect(
         test_obfuscate_header_with_match("CONTENT-TYPE", "application/json",
                                          "****************",
-                                         header_obfuscator=header_obfuscator)
+                                         header_obfuscator)
       ).to be(true)
     end
 

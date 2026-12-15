@@ -34,9 +34,9 @@ module Worldline
           port = address.port if address
           scheme = address.scheme if address
 
-          raise ArgumentError.new('scheme is required') unless scheme and not scheme.strip.empty?
-          raise ArgumentError.new('host is required') unless host and not host.strip.empty?
-          raise ArgumentError.new('port is required') unless port and port > 0 and port <= 65535
+          raise ArgumentError.new('scheme is required') unless scheme && !scheme.strip.empty?
+          raise ArgumentError.new('host is required') unless host && !host.strip.empty?
+          raise ArgumentError.new('port is required') unless port && port > 0 && port <= 65535
 
           @host = host
           @port = port

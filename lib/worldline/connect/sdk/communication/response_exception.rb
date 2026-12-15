@@ -14,7 +14,7 @@ module Worldline
           def initialize(status_code, headers, body)
             super('the Worldline Global Collect platform returned an error response')
             @status_code = status_code
-            @headers = if headers.nil? or headers.empty?
+            @headers = if headers.nil? || headers.empty?
                          []
                        else
                          headers.map { |h| h.dup.freeze }

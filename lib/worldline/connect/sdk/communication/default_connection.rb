@@ -74,7 +74,7 @@ module Worldline
           # Create a HTTPClient instance that uses @proxy_configuration or the system proxy if @proxy_configuration is not set
           def create_http_client
             if @proxy_configuration
-              httpclient = HTTPClient.new(@proxy_configuration.proxy_uri)
+              httpclient = HTTPClient.new(proxy: @proxy_configuration.proxy_uri)
               httpclient.set_proxy_auth(@proxy_configuration.username, @proxy_configuration.password)
               httpclient.force_basic_auth = true unless @proxy_configuration.username.nil? || @proxy_configuration.password.nil?
               httpclient
@@ -85,7 +85,7 @@ module Worldline
               proxy_string =~ %r{https?//(?<username>[^:]):(?<password>[^@])@.*}
               username = Regexp.last_match(1)
               password = Regexp.last_match(2)
-              httpclient = HTTPClient.new(proxy_string)
+              httpclient = HTTPClient.new(proxy: proxy_string)
               httpclient.set_proxy_auth(username, password) unless username.nil? || password.nil?
               httpclient.force_basic_auth = true unless username.nil? || password.nil?
               httpclient

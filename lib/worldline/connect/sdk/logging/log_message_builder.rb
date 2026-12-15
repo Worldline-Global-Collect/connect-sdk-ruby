@@ -26,7 +26,7 @@ module Worldline
           def initialize(request_id,
                          body_obfuscator = Obfuscation::BodyObfuscator.default_obfuscator,
                          header_obfuscator = Obfuscation::HeaderObfuscator.default_obfuscator)
-            raise ArgumentError if request_id.nil? or request_id.empty?
+            raise ArgumentError if request_id.nil? || request_id.empty?
             raise ArgumentError if body_obfuscator.nil?
             raise ArgumentError if header_obfuscator.nil?
             @request_id = request_id

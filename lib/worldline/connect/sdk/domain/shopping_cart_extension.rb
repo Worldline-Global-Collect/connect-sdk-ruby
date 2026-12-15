@@ -12,9 +12,9 @@ module Worldline
         # @attr_reader [String] extension_id
         class ShoppingCartExtension < DataObject
           def initialize(creator, name, version, extension_id=nil)
-            raise ArgumentError.new if creator.nil? or creator.strip.empty?
-            raise ArgumentError.new if name.nil? or name.strip.empty?
-            raise ArgumentError.new if version.nil? or version.to_s.strip.empty?
+            raise ArgumentError.new if creator.nil? || creator.strip.empty?
+            raise ArgumentError.new if name.nil? || name.strip.empty?
+            raise ArgumentError.new if version.nil? || version.to_s.strip.empty?
 
             @creator = creator
             @name = name

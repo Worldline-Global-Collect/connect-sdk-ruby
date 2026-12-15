@@ -15,8 +15,8 @@ module Worldline
           # @param api_key_id     [String] identifier for the secret key used in authentication.
           # @param secret_api_key [String] the secret key that is used to generate the authentication signature.
           def initialize(api_key_id, secret_api_key)
-            raise ArgumentError unless api_key_id and not api_key_id.strip.empty?
-            raise ArgumentError unless secret_api_key and not secret_api_key.strip.empty?
+            raise ArgumentError unless api_key_id && !api_key_id.strip.empty?
+            raise ArgumentError unless secret_api_key && !secret_api_key.strip.empty?
 
             @api_key_id = api_key_id
             @secret_api_key = secret_api_key
@@ -29,7 +29,7 @@ module Worldline
           # @param http_headers [Array<Worldline::Connect::SDK::Communicator::RequestHeader>] list that contains all headers used by the request
           # @return [String] the created signature
           def get_authorization(http_method, resource_uri, http_headers)
-            raise ArgumentError unless http_method and not http_method.strip.empty?
+            raise ArgumentError unless http_method && !http_method.strip.empty?
             raise ArgumentError unless resource_uri
 
             data_to_sign = to_data_to_sign(http_method, resource_uri, http_headers)
@@ -63,7 +63,7 @@ module Worldline
               end
             end if http_headers
 
-            xgc_http_headers.sort! { |(h1, v1), (h2, v2)| h1 <=> h2 } unless xgc_http_headers.empty?
+            xgc_http_headers.sort! { |(h1, _v1), (h2, _v2)| h1 <=> h2 } unless xgc_http_headers.empty?
 
             data = "#{http_method.upcase}\n#{content_type}\n#{date}\n"
             data << xgc_http_headers.inject('') { |s, (k, v)| "#{s}#{k}:#{v}\n" } unless xgc_http_headers.empty?

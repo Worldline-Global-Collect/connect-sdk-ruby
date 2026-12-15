@@ -38,8 +38,8 @@ module Worldline
           # @param key_id     [String] key id of the secret key
           # @param secret_key [String] the secret key to be stored
           def store_secret_key(key_id, secret_key)
-            raise ArgumentError if key_id.nil? or key_id.strip.empty?
-            raise ArgumentError if secret_key.nil? or secret_key.strip.empty?
+            raise ArgumentError if key_id.nil? || key_id.strip.empty?
+            raise ArgumentError if secret_key.nil? || secret_key.strip.empty?
             @store.put(key_id, secret_key)
           end
 

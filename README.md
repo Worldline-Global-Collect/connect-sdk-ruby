@@ -27,12 +27,13 @@ Note that the source code of the unit tests, integration tests and the examples 
 
 ## Requirements
 
-Ruby 2.7 or higher is required.
-As for JRuby, version 9.0.0.0 and higher are supported.
+Ruby 3.4 or higher is required.
+As for JRuby, version 10.0.0.0 and higher are supported.
 In addition, the following packages are required:
 
-* [httpclient](https://github.com/nahi/httpclient) 2.8 or higher
-* [concurrent-ruby](https://github.com/ruby-concurrency/concurrent-ruby) 1.0 or higher
+* [httpclient](https://github.com/nahi/httpclient) 2.9 or higher
+* [concurrent-ruby](https://github.com/ruby-concurrency/concurrent-ruby) 1.3.7 or higher
+* [base64](https://github.com/ruby/base64) 0.3 or higher
 
 ## Installation
 
@@ -99,7 +100,7 @@ In order to run the unit and integration tests, some additional dependencies are
 
 They can be installed using the following command:
 
-    gem install rake rspec webmock sinatra
+    gem install rake rspec webmock sinatra webrick
 
 *Note: if rake is already installed as part of the Ruby installation, this will cause a conflict error. This can safely be ignored.*
 
@@ -128,7 +129,7 @@ The following commands can now be executed from the root directory of the SDK fo
 Documentation can be generated with YARD. YARD can be installed as a gem. The gems required to generate documentation are:
 
 * [rake](https://ruby.github.io/rake/) 13.4 or higher
-* [yard](https://github.com/lsegal/yard) 0.9.5 or higher
+* [yard](https://github.com/lsegal/yard) 0.9 or higher
 
 They can be installed using the following command:
 

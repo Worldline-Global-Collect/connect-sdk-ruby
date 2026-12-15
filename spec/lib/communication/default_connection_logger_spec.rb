@@ -23,7 +23,7 @@ module ValidationDict
   STATUS_402 = %r(status-code:  '402')
   STATUS_404 = %r(status-code:  '404')
   STATUS_500 = %r(status-code:  '500')
-  DATEHEADER = %r(Date="[^"]+")
+  DATE_HEADER = %r(Date="[^"]+")
   META_INFO_HEADER = %r(X-GCS-ServerMetaInfo="[^"]*")
   AUTHORIZATION_HEADER = %r(Authorization="\*\*\*\*\*\*\*\*"[^']*')
   DUMMY_HEADER = %r(Dummy="none")
@@ -32,7 +32,7 @@ module ValidationDict
   UNICODE_BODY_NAME= %r(Schröder)
 
   def validate_request_headers(message)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(META_INFO_HEADER)
     expect(message).to match(AUTHORIZATION_HEADER)
   end
@@ -53,7 +53,7 @@ module ValidationDict
     id = $1  # capture id from the regular expression above
     expect(message).to match(STATUS_200)
     expect(message).to match(DATA_JSON_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     # expect(message).to match(DUMMY_HEADER)
     expect(message).to match(%r(content-type: 'application/json'))
     # token match to validate that a body is in the message
@@ -81,7 +81,7 @@ module ValidationDict
     expect(message).to match(STATUS_400)
     expect(message).to match(DATA_JSON_HEADER)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(DATA_JSON)
     # token match to validate that a body is in the message
     expect(message).to match(%r("VALUE \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\* OF FIELD CREDITCARDNUMBER DID NOT PASS THE LUHNCHECK"))
@@ -109,7 +109,7 @@ module ValidationDict
     expect(message).to match(STATUS_402)
     expect(message).to match(DATA_JSON_HEADER)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(DATA_JSON)
     # token match to validate that a body is in the message
     expect(message).to match(%r("message": "Not authorised"))
@@ -138,7 +138,7 @@ module ValidationDict
     expect(message).to match(%r(Location="api\.preprod\.connect\.worldline-solutions\.com/v1/1234/payments/000000123410000595980000100001"))
     expect(message).to match(DATA_JSON_HEADER)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(DATA_JSON)
     expect(message).to match(UNICODE_BODY_NAME)
     # token match to validate that a body is in the message
@@ -166,7 +166,7 @@ module ValidationDict
     expect(message).to match(%r(Location="api\.preprod\.connect\.worldline-solutions\.com/v1/1234/payments/000000123410000595980000100001"))
     expect(message).to match(DATA_JSON_HEADER)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(DATA_JSON)
     # token match to validate that a body is in the message
     expect(message).to match(%r("cardNumber": "\*\*\*\*\*\*\*\*\*\*\*\*3456"))
@@ -189,7 +189,7 @@ module ValidationDict
     id = $1  # capture id from the regular expression above
     expect(message).to match(STATUS_204)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     id
   end
 
@@ -199,7 +199,7 @@ module ValidationDict
     id = $1  # capture id from the regular expression above
     expect(message).to match(STATUS_404)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(%r(Content-Type="text/html"))
     expect(message).to match(%r(content-type: 'text/html'))
     expect(message).to match(%r(body:         'Not Found'))
@@ -222,7 +222,7 @@ module ValidationDict
     id = $1  # capture id from the regular expression above
     expect(message).to match(STATUS_200)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(DATA_JSON_HEADER)
     expect(message).to match(DATA_JSON)
     # token match to validate that a body is in the message
@@ -237,7 +237,7 @@ module ValidationDict
     expect(message).to match(STATUS_500)
     expect(message).to match(DATA_JSON_HEADER)
     # expect(message).to match(DUMMY_HEADER)
-    expect(message).to match(DATEHEADER)
+    expect(message).to match(DATE_HEADER)
     expect(message).to match(DATA_JSON)
     # token match to validate that a body is in the message
     expect(message).to match(%r("message": "UNKNOWN_SERVER_ERROR"))
@@ -428,7 +428,7 @@ describe 'DefaultConnectionLogging' do
     response_body = IO.read(resource_prefix + 'testConnection.json')
 
     stub_request(:get, 'https://api.preprod.connect.worldline-solutions.com/v1/1234/services/testconnection')
-        .to_return{ |request| CLIENT.disable_logging
+        .to_return{ |_request| CLIENT.disable_logging
                     {body: response_body, status: 200, headers: base_headers.merge({'Content-type' => 'application/json'})}}
 
     CLIENT.enable_logging(logger)
@@ -447,7 +447,7 @@ describe 'DefaultConnectionLogging' do
     response_body = IO.read(resource_prefix + 'testConnection.json')
 
     stub_request(:get, 'https://api.preprod.connect.worldline-solutions.com/v1/1234/services/testconnection')
-        .to_return{ |request| CLIENT.enable_logging(logger)
+        .to_return{ |_request| CLIENT.enable_logging(logger)
     {body: response_body, status: 200, headers: base_headers.merge({'Content-type' => 'application/json'})}}
 
     response = CLIENT.v1.merchant('1234').services.testconnection
@@ -463,7 +463,7 @@ describe 'DefaultConnectionLogging' do
 
   it 'can log errors individually' do
     stub_request(:get, 'https://api.preprod.connect.worldline-solutions.com/v1/1234/services/testconnection')
-        .to_return{ |request| CLIENT.enable_logging(logger)
+        .to_return{ |_request| CLIENT.enable_logging(logger)
     raise HTTPClient::ReceiveTimeoutError.new}
 
     expect{CLIENT.v1.merchant('1234').services.testconnection}.to raise_error(Worldline::Connect::SDK::Communication::CommunicationException)

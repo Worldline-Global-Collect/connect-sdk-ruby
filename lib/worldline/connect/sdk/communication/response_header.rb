@@ -11,7 +11,7 @@ module Worldline
 
           # Create a new header using the name and value given as parameters.
           def initialize(name, value)
-            raise ArgumentError.new('name is required') if name.nil? or name.strip.empty?
+            raise ArgumentError.new('name is required') if name.nil? || name.strip.empty?
             @name = name
             @value = value
           end

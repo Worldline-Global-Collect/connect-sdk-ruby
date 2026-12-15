@@ -59,7 +59,7 @@ describe BodyObfuscator do
       expect(
         test_obfuscate_body_with_matches("bodyWithCardOriginal.json",
                                          "bodyWithCardCustomObfuscated.json",
-                                         body_obfuscator=body_obfuscator)
+                                         body_obfuscator)
       ).to be(true)
     end
 

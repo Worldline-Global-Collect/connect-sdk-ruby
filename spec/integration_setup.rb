@@ -42,7 +42,6 @@ module Integration
     else
       url = PROPERTIES_URI
     end
-    yaml = YAML.load_file(url)
     configuration = init_communicator_configuration(properties_url: url, max_connections: max_connections)
     yield client = Worldline::Connect::SDK::Factory.create_client_from_configuration(configuration).with_client_meta_info('{"test":"test"}')
     client.close

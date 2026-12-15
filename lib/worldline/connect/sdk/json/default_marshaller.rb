@@ -19,7 +19,7 @@ module Worldline
 
           # Unmarshals a JSON string into an object of type _klass_ using klass.new_from_hash
           def unmarshal(json_string, klass)
-            if json_string.nil? or json_string.empty?
+            if json_string.nil? || json_string.empty?
               return nil
             end
             if klass.respond_to?(:new_from_hash)

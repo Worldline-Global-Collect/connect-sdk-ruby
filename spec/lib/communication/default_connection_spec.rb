@@ -173,13 +173,13 @@ describe DefaultConnection do
 
       it 'sends the correct get request' do
         response_headers = nil
-        connection.get(uri, sdk_headers) { |s, h, c| response_headers = h }
+        connection.get(uri, sdk_headers) { |_s, h, _c| response_headers = h }
         expect(sdk_headers_to_s(response_headers)).to eq(sdk_headers_to_s(sdk_headers))
       end
 
       it 'sends the correct delete request' do
         response_headers = nil
-        connection.delete(uri, sdk_headers) { |s, h, c| response_headers = h }
+        connection.delete(uri, sdk_headers) { |_s, h, _c| response_headers = h }
         expect(sdk_headers_to_s(response_headers)).to eq(sdk_headers_to_s(sdk_headers))
       end
 
@@ -189,7 +189,7 @@ describe DefaultConnection do
         it 'sends the correct post request' do
           response_headers = nil
           response_body = ''
-          connection.post(uri, sdk_headers, body) { |s, h, c| response_headers, response_body = h, c.read.force_encoding('UTF-8') }
+          connection.post(uri, sdk_headers, body) { |_s, h, c| response_headers, response_body = h, c.read.force_encoding('UTF-8') }
           expect(ResponseHeader.get_header_value(response_headers, 'Content-Type')).to eq('application/json')
           expect(response_body).to eq(body)
         end
@@ -197,7 +197,7 @@ describe DefaultConnection do
         it 'sends the correct put request' do
           response_headers = nil
           response_body = ''
-          connection.put(uri, sdk_headers, body) { |s, h, c| response_headers, response_body = h, c.read.force_encoding('UTF-8') }
+          connection.put(uri, sdk_headers, body) { |_s, h, c| response_headers, response_body = h, c.read.force_encoding('UTF-8') }
           expect(ResponseHeader.get_header_value(response_headers, 'Content-Type')).to eq('application/json')
           expect(response_body).to eq(body)
         end
@@ -265,7 +265,7 @@ describe DefaultConnection do
 
         # TODO: DELETE is basically the same, do we need to test it?
         it 'logs the correct get request' do
-          connection.get(uri, sdk_headers) { |s, h, c| }
+          connection.get(uri, sdk_headers) { |_s, _h, _c| }
           expect($stdout.string).to match(regex)
           match_info = $stdout.string.match(regex)
           expect(match_info[2]).to eq('GET')
@@ -277,7 +277,7 @@ describe DefaultConnection do
         context 'with body' do
           let(:body) { 'dummy body' }
           it 'logs the correct post request' do
-            connection.post(uri, sdk_headers, body) { |s, h, c| }
+            connection.post(uri, sdk_headers, body) { |_s, _h, _c| }
             expect($stdout.string).to match(with_body_regex)
             match_info = $stdout.string.match(with_body_regex)
             expect(match_info[2]).to eq('POST')
@@ -328,24 +328,24 @@ describe DefaultConnection do
     let(:sdk_headers) { [] }
 
     it 'uses persistent connection if HTTP 1.1 is supported' do
-      100.times { connection.get(uri, sdk_headers) { |x, y| } }
+      100.times { connection.get(uri, sdk_headers) { |_x, _y| } }
       expect(connection.session_count).to eq(1)
     end
 
     it 'retrieves the correct json file' do
       response_body = ''
-      connection.get(uri, sdk_headers) { |status, headers, body| response_body = body.read.force_encoding('UTF-8') }
+      connection.get(uri, sdk_headers) { |_status, _headers, body| response_body = body.read.force_encoding('UTF-8') }
       prefix = 'spec/fixtures/resources/communication/'
       expect(response_body).to eq(IO.read(prefix + 'convertAmount.json'))
     end
 
     it 'can explicitly close connections' do
-      connection.get(uri, sdk_headers) { |x, y| }
+      connection.get(uri, sdk_headers) { |_x, _y| }
 
       connection.close
       expect(connection.session_count).to eq(0)
 
-      connection.get(uri, sdk_headers) { |x, y| }
+      connection.get(uri, sdk_headers) { |_x, _y| }
     end
   end
 end
