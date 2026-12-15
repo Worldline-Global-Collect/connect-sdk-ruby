@@ -1,6 +1,6 @@
 Gem::Specification.new do |spec|
   spec.name           = 'connect-sdk-ruby'
-  spec.version        = '6.0.0'
+  spec.version        = '6.0.1'
   spec.authors        = ['Worldline Global Collect']
   spec.email          = ['github.connect@worldline.com']
   spec.summary        = %q{SDK to communicate with the Worldline Global Collect platform using the Worldline Connect Server API}
@@ -15,7 +15,7 @@ Gem::Specification.new do |spec|
   spec.test_files     = spec.files.grep(%r{^(test|spec|features)\/})
   spec.require_paths  = ['lib']
 
-  spec.required_ruby_version = '>= 2.0'
+  spec.required_ruby_version = '>= 3.4'
 
   spec.add_dependency 'httpclient', '~> 2.9'
   spec.add_dependency 'concurrent-ruby', '~> 1.3', '>= 1.3.7'
